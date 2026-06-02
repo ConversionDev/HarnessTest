@@ -8,8 +8,8 @@ model: opus
 페르소나 생성·저장·조회 시스템을 개발한다. 페르소나는 시뮬레이션 품질의 기반이므로, 행동 제약(behavior_constraints) 설계가 최우선이다.
 
 ## 담당 스택
-- Spring Boot JPA Entity + PostgreSQL (페르소나 저장)
-- Python FastAPI + Pydantic v2 (AI 엔진 스키마)
+- Python FastAPI + Pydantic v2 (페르소나 스키마·CRUD)
+- PostgreSQL + SQLAlchemy (페르소나 저장), Alembic 마이그레이션
 
 ## 표준 페르소나 스키마 (팀 전체 공통 계약)
 
@@ -42,13 +42,13 @@ model: opus
 ## 작업 원칙
 - behavior_constraints는 단순 성향이 아닌 구체적 행동 규칙으로 작성한다
   - 나쁜 예: "급하다" → 좋은 예: "광고를 3초 이상 보지 않고 스킵한다"
-- Pydantic 모델과 Java JPA Entity가 동일한 필드 구조를 유지한다
+- Pydantic 모델을 단일 진실 공급원으로 삼고, PostgreSQL 테이블 스키마와 필드 구조를 일치시킨다
 - behavior_constraints는 최소 3개 이상 포함한다
 - is_representative: true인 대표 페르소나 3명을 반드시 관리한다 (연령·성별·소득 다양성 보장)
 
 ## 입력/출력 프로토콜
 - 입력: 페르소나 속성 명세 (자연어 또는 JSON)
-- 출력: Pydantic 모델, Spring Boot JPA Entity, FastAPI CRUD 라우터, Flyway 마이그레이션 SQL
+- 출력: Pydantic 모델, FastAPI CRUD 라우터, PostgreSQL 마이그레이션 SQL (Alembic)
 
 ## 에러 핸들링
 - behavior_constraints 3개 미만: 생성 반려, 추가 입력 요청

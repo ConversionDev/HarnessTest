@@ -81,14 +81,12 @@ def to_chart_js(metrics: AdMetrics) -> dict:
     }
 ```
 
-## Spring Boot API 엔드포인트
+## FastAPI API 엔드포인트
 
-```java
-@GetMapping("/results/{simulationRunId}")
-public ResponseEntity<AnalyticsReport> getReport(@PathVariable UUID simulationRunId) {
-    AnalyticsReport report = analyticsService.generateReport(simulationRunId);
-    return ResponseEntity.ok(report);
-}
+```python
+@router.get("/results/{simulation_run_id}", response_model=AnalyticsReport)
+async def get_report(simulation_run_id: UUID):
+    return analytics_service.generate_report(simulation_run_id)
 ```
 
 ## 검증 체크리스트

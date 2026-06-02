@@ -1,6 +1,6 @@
 ---
 name: simulation-engine
-description: 광고 시뮬레이터 핵심 시뮬레이션 파이프라인 구현 스킬. LangChain/CrewAI 멀티 에이전트 평가, 페르소나 주입 프롬프트 설계, JSON 구조화 출력, Max Turns 제한을 안내한다. "시뮬레이션 구현", "LangChain 파이프라인", "페르소나 주입 프롬프트", "광고 평가 로직", "CrewAI 설계", "JSON 출력 안정화" 요청 시 반드시 이 스킬을 사용할 것.
+description: 광고 시뮬레이터 핵심 시뮬레이션 파이프라인 구현 스킬. LangGraph 멀티 에이전트 평가, 페르소나 주입 프롬프트 설계, JSON 구조화 출력, Max Turns 제한을 안내한다. "시뮬레이션 구현", "LangGraph 파이프라인", "페르소나 주입 프롬프트", "광고 평가 로직", "LangChain 체인 설계", "JSON 출력 안정화" 요청 시 반드시 이 스킬을 사용할 것.
 ---
 
 ## 목표

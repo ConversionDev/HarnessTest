@@ -1,6 +1,6 @@
 ---
 name: ad-sim-qa
-description: 광고 시뮬레이터 6개 도메인 통합 QA 스킬. JSON 스키마 호환성 교차 비교, 페르소나 오염(Persona Bleeding) 테스트, Max Turns 준수, Spring Boot ↔ FastAPI 통합 검증을 수행한다. "QA 실행", "통합 테스트", "스키마 검증", "페르소나 오염 확인", "경계면 버그 찾기", "QA 리포트 생성" 요청 시 반드시 이 스킬을 사용할 것.
+description: 광고 시뮬레이터 6개 도메인 통합 QA 스킬. JSON 스키마 호환성 교차 비교, 페르소나 오염(Persona Bleeding) 테스트, Max Turns 준수, Next.js ↔ FastAPI 경계면 검증을 수행한다. "QA 실행", "통합 테스트", "스키마 검증", "페르소나 오염 확인", "경계면 버그 찾기", "QA 리포트 생성" 요청 시 반드시 이 스킬을 사용할 것.
 ---
 
 ## 목표

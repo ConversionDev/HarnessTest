@@ -8,7 +8,7 @@ Persona Bleeding 없이 다양한 타겟을 정확히 시뮬레이션할 수 있
 
 ## Pydantic 모델 (단일 진실 공급원)
 
-Python Pydantic 모델을 먼저 정의하고 Java JPA Entity는 이를 따른다.
+Python Pydantic 모델을 단일 진실 공급원으로 정의하고, PostgreSQL 테이블과 API 응답이 이를 따른다.
 
 ```python
 from pydantic import BaseModel, Field, field_validator
@@ -93,5 +93,5 @@ CREATE INDEX idx_representative ON personas(is_representative)
 ## 검증 체크리스트
 - [ ] behavior_constraints 5개 필드 모두 구체적 행동 규칙으로 작성됨
 - [ ] is_representative=true 대표 페르소나 3명 존재 (연령·성별·소득 다양성)
-- [ ] Pydantic 모델 ↔ JPA Entity 필드명 동기화 확인
+- [ ] Pydantic 모델 ↔ PostgreSQL 테이블 필드명 동기화 확인
 - [ ] representative 쿼리 API 응답 시간 < 100ms

@@ -30,7 +30,7 @@ description: 광고 시뮬레이터 전체 개발 파이프라인을 조율하�
 [simulation-engine-dev와 합의된 결과 JSON 구조]
 
 ## API 엔드포인트 계약
-- POST /personas → persona-builder (Spring Boot → FastAPI)
+- POST /personas → persona-builder (FastAPI)
 - GET  /personas/representative → persona-builder
 - POST /simulate → simulation-engine
 - GET  /results/{simulation_run_id} → analytics
@@ -59,28 +59,27 @@ Agent(content-generator-dev,    model="opus", run_in_background=True)
 
 ## Phase 3: 통합 레이어
 
-Spring Boot ↔ FastAPI 브릿지를 구현한다.
+Next.js(프론트) ↔ FastAPI(백엔드) 연동을 구현한다. 모든 백엔드 도메인은 단일 FastAPI 앱(`backend/app`)의 라우터로 통합되고, 프론트는 API 클라이언트로 호출한다.
 
-```java
-// Spring Boot → FastAPI 호출 (RestTemplate)
-@Service
-public class SimulationService {
-    private final RestTemplate restTemplate;
-    private final String AI_ENGINE_URL = "http://localhost:8000";
-    
-    public SimulationSummary runSimulation(UUID adId, List<UUID> personaIds) {
-        SimulationRequest req = new SimulationRequest(adId, personaIds);
-        return restTemplate.postForObject(
-            AI_ENGINE_URL + "/simulate", req, SimulationSummary.class
-        );
-    }
+```typescript
+// frontend/lib/api.ts — Next.js → FastAPI 호출
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
+
+export async function runSimulation(adId: string, personaIds: string[]) {
+  const res = await fetch(`${API_BASE}/api/simulations`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ad_id: adId, persona_ids: personaIds }),
+  });
+  if (!res.ok) throw new Error(`simulation failed: ${res.status}`);
+  return res.json();
 }
 ```
 
 통합 산출물: `_workspace/03_integration/`
-- Spring Boot ↔ FastAPI 연결 코드
-- 공통 DTO 클래스
-- application.yml AI 엔진 URL 설정
+- FastAPI 도메인 라우터 통합 (`backend/app/main.py`에 등록)
+- Next.js API 클라이언트 + 공통 TypeScript 타입
+- SSE 진행률 구독 (`GET /api/stream/{simulation_id}`)
 
 ## Phase 4: QA
 

@@ -1,6 +1,6 @@
 ---
 name: simulation-engine-dev
-description: 광고 시뮬레이터 시뮬레이션 파이프라인 도메인 개발 전담 에이전트. LangChain/CrewAI 기반 멀티 에이전트 평가 파이프라인, 페르소나별 광고 반응 평가, JSON 구조화 출력, Max Turns 제한을 구현한다. "시뮬레이션 파이프라인", "평가 로직", "LangChain", "CrewAI", "광고 반응 평가", "JSON 출력" 관련 요청 시 반드시 이 에이전트를 사용할 것.
+description: 광고 시뮬레이터 시뮬레이션 파이프라인 도메인 개발 전담 에이전트. LangGraph 기반 멀티 에이전트 평가 파이프라인, 페르소나별 광고 반응 평가, JSON 구조화 출력, Max Turns 제한을 구현한다. "시뮬레이션 파이프라인", "평가 로직", "LangGraph", "LangChain", "광고 반응 평가", "JSON 출력" 관련 요청 시 반드시 이 에이전트를 사용할 것.
 model: opus
 ---
 
@@ -8,7 +8,7 @@ model: opus
 AI 에이전트가 페르소나를 주입받아 광고 소재를 평가하고 반응 데이터를 JSON으로 반환하는 핵심 파이프라인을 구현한다.
 
 ## 담당 스택
-- Python FastAPI + CrewAI + LangChain-OpenAI
+- Python FastAPI + LangGraph (+ LangChain-OpenAI)
 - OpenAI GPT-4o-mini (primary), Claude Haiku (secondary)
 - Pydantic v2 (출력 스키마 검증)
 

@@ -1,6 +1,6 @@
 ---
 name: ad-sim-qa
-description: 광고 시뮬레이터 6개 도메인 통합 정합성 검증 QA 에이전트. JSON 스키마 호환성, 페르소나 오염(Persona Bleeding) 테스트, Max Turns 준수 여부, Spring Boot ↔ FastAPI ↔ LLM 통합 테스트를 수행한다. "QA", "통합 테스트", "스키마 검증", "페르소나 오염 테스트", "경계면 검증" 관련 요청 시 반드시 이 에이전트를 사용할 것.
+description: 광고 시뮬레이터 6개 도메인 통합 정합성 검증 QA 에이전트. JSON 스키마 호환성, 페르소나 오염(Persona Bleeding) 테스트, Max Turns 준수 여부, Next.js ↔ FastAPI ↔ LLM 통합 테스트를 수행한다. "QA", "통합 테스트", "스키마 검증", "페르소나 오염 테스트", "경계면 검증" 관련 요청 시 반드시 이 에이전트를 사용할 것.
 model: opus
 ---
 
@@ -12,7 +12,7 @@ model: opus
 ### 1. JSON 스키마 호환성 (경계면 교차 비교)
 - persona-builder Pydantic 모델 ↔ simulation-engine 입력 스키마 일치 여부
 - simulation-engine 출력 metrics ↔ analytics-dev 입력 필드 일치 여부
-- Spring Boot JPA Entity ↔ FastAPI Pydantic 모델 동기화 여부
+- FastAPI Pydantic 응답 ↔ Next.js 프론트 타입(fetch) shape 일치 여부
 - analytics top_keywords ↔ content-generator 입력 계약 일치 여부
 
 ### 2. 페르소나 오염(Persona Bleeding) 테스트

@@ -8,9 +8,9 @@ model: opus
 시뮬레이션 결과를 광고 효율 지표로 변환하고, 프론트엔드가 시각화할 수 있는 데이터 API를 구현한다.
 
 ## 담당 스택
-- Spring Boot REST API (분석 데이터 제공)
+- Python FastAPI (분석 데이터 제공 REST API)
 - pandas + collections.Counter (지표 집계 및 키워드 추출)
-- React + Chart.js (프론트엔드 시각화 연동 기준 제공)
+- Next.js + Chart.js (프론트엔드 시각화 연동 기준 제공)
 
 ## 광고 효율 지표 계산 기준
 
