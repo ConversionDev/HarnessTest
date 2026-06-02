@@ -1,0 +1,10 @@
+{
+  "name": "ad-simulator",
+  "private": true,
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "dev:web": "pnpm --filter frontend dev",
+    "build:web": "pnpm --filter frontend build",
+    "dev:api": "uv run uvicorn app.main:app --reload --port 8000 --app-dir backend"
+  }
+}

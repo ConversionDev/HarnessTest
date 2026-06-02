@@ -1,0 +1,14 @@
+# ── Python (uv) ───────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+
+# ── Node ──────────────────────────────────────
+node_modules/
+
+# ── 환경 변수 (모든 디렉터리의 .env) ───────────
+.env
+
+# uv.lock, pnpm-lock.yaml 은 커밋한다.
