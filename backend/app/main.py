@@ -3,11 +3,12 @@
 요구사항 문서 14-1 아키텍처의 API Gateway 골격.
 도메인 라우터를 등록하고 Next.js 프런트와의 CORS를 허용한다.
 """
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api import ads, personas, reports, simulations, stream
 from app.config import settings
-from app.api import ads, personas, simulations, reports, stream
 
 app = FastAPI(
     title="AI 광고 시뮬레이터 API",

@@ -1,4 +1,5 @@
 """광고 업로드 & 분석 (요구사항 8절)."""
+
 from fastapi import APIRouter, HTTPException
 
 router = APIRouter(prefix="/api/ads", tags=["ads"])

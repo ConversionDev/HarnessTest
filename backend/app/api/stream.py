@@ -1,4 +1,5 @@
 """SSE 실시간 진행률 스트리밍 (요구사항 14-3)."""
+
 import asyncio
 import json
 
@@ -14,7 +15,11 @@ async def stream_progress(simulation_id: str) -> StreamingResponse:
 
     async def event_generator():
         for pct in (0, 25, 50, 75, 100):
-            payload = {"event": "progress", "simulation_id": simulation_id, "percent": pct}
+            payload = {
+                "event": "progress",
+                "simulation_id": simulation_id,
+                "percent": pct,
+            }
             yield f"data: {json.dumps(payload)}\n\n"
             await asyncio.sleep(0.2)
 

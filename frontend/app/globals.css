@@ -10,6 +10,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-wordmark: var(--font-fredoka);
+
+  /* Click Me 브랜드 토큰 (마스코트 clicky-mascot.png 에서 추출) */
+  --color-brand-sky: #4fc3f7; /* 마스코트 본체 (메인) */
+  --color-brand-blue: #29a8e0; /* 워드마크 */
+  --color-brand-accent: #1e88e5; /* 강조 (점/버튼) */
+  --color-brand-cheek: #d6eefb; /* 연한 배경/카드 */
+  --color-brand-ink: #3b2a24; /* 눈/진한 텍스트 */
 }
 
 @media (prefers-color-scheme: dark) {
