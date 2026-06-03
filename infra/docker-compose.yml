@@ -1,0 +1,47 @@
+# Click Me — 로컬/공유 dev 인프라 (ADR-0002)
+# 우선 postgres만. api/auth/web 컨테이너는 각 Dockerfile 작성 후 주석 해제.
+#   起動:  docker compose -f infra/docker-compose.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: adsim
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d adsim"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── 단계별로 채워지는 서비스 (목표 토폴로지 — 명시용 주석) ──
+  # api:          # P1: backend/Dockerfile 작성 후
+  #   build: ../backend
+  #   command: uv run python main.py
+  #   env_file: ../.env
+  #   depends_on: { postgres: { condition: service_healthy } }
+
+  # auth:         # P2: Java/Spring (auth 스키마)
+  #   build: ../auth
+  #   depends_on: { postgres: { condition: service_healthy } }
+
+  # web:          # P1~2: Next.js
+  #   build: ../frontend
+
+  # gateway:      # P2: ★스타 hub★ — nginx/Traefik 라우팅 통합
+  #   image: nginx:alpine          # /api/auth/*→auth · /api/*→api · /→web
+  #   ports: ["80:80"]
+  #   volumes: ["./gateway/nginx.conf:/etc/nginx/nginx.conf:ro"]
+  #   depends_on: [api, auth, web]
+
+  # redis:        # P3: 캐시·rate-limit
+  #   image: redis:7-alpine
+  #   ports: ["6379:6379"]
+
+volumes:
+  pgdata:

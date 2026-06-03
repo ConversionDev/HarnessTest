@@ -19,6 +19,21 @@ uv sync                                  # 루트 .venv 생성 (Python 3.12 + �
 ```
 > `.env` 는 **저장소 루트 1개**(SSOT)다. Python 백엔드만 읽으며, 프런트는 로드하지 않는다.
 
+## PostgreSQL (Phase 1)
+
+```powershell
+# 저장소 루트 — Docker Desktop 실행 후
+docker compose -f infra/docker-compose.yml up -d postgres
+
+cd backend
+uv run alembic upgrade head   # personas·ads 테이블 생성
+uv run python main.py         # 기동 시 fixtures 비어 있으면 자동 시드
+```
+
+- `DATABASE_URL` — 루트 `.env` (기본: `postgresql://postgres:postgres@localhost:5432/adsim`)
+- CRUD: `GET/POST /api/personas`, `GET /api/personas/representative`, `GET/POST /api/ads`
+- `/health` 의 `database` 필드로 연결 확인
+
 ## 백엔드 실행 (`backend/` 폴더에서)
 
 ```powershell
@@ -49,4 +64,4 @@ uv add --dev <package>  # 개발용
 | reports | `/api/reports` | 결과 리포트 |
 | stream | `/api/stream` | SSE 진행률 |
 
-> 현재 엔드포인트는 골격이다. 미구현은 `501`을 반환한다.
+> personas·ads 는 PostgreSQL CRUD. 시뮬·리포트·SSE·LLM 생성은 스텁/501.

@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException
 
-from app.services.stub_simulation import get_report
+from app.domains.simulation import get_report
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 

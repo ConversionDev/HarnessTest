@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" font-family="Segoe UI, Apple SD Gothic Neo, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6470"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="700" fill="#ffffff"/>
+  <text x="36" y="38" font-size="20" font-weight="700" fill="#1f2937">Click Me — 시스템 아키텍처</text>
+  <text x="36" y="58" font-size="12" fill="#6b7280">스키마 격리형 모듈러 모노리스 · 스타 토폴로지</text>
+
+  <!-- legend -->
+  <line x1="700" y1="34" x2="730" y2="34" stroke="#5b6470" stroke-width="2"/>
+  <text x="736" y="38" font-size="12" fill="#6b7280">현재</text>
+  <line x1="788" y1="34" x2="818" y2="34" stroke="#E0A24A" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="824" y="38" font-size="12" fill="#6b7280">계획(P2+)</text>
+
+  <!-- web -->
+  <rect x="300" y="74" width="320" height="48" rx="10" fill="#D6EEFB" stroke="#29A8E0" stroke-width="2"/>
+  <text x="460" y="103" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">web · Next.js  (rewrites 라우팅)</text>
+
+  <!-- routing arrows -->
+  <path d="M400,122 L215,158" stroke="#5b6470" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <text x="262" y="138" font-size="12" fill="#6b7280">/api/auth/*</text>
+  <path d="M540,122 L612,158" stroke="#5b6470" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <text x="560" y="138" font-size="12" fill="#6b7280">/api/* (+JWT)</text>
+
+  <!-- auth (Java) -->
+  <rect x="60" y="160" width="280" height="96" rx="10" fill="#FBF0D6" stroke="#E0A24A" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="200" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">auth · Java / Spring</text>
+  <text x="200" y="208" text-anchor="middle" font-size="12" fill="#4b5563">Spring Security · JWT 발급</text>
+  <text x="200" y="228" text-anchor="middle" font-size="12" fill="#4b5563">서명만 검증은 api가 (무상태)</text>
+  <text x="200" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#b9772a">⏳ Phase 2</text>
+
+  <!-- api (Python) container -->
+  <rect x="380" y="160" width="480" height="322" rx="12" fill="#ffffff" stroke="#4FC3F7" stroke-width="2.5"/>
+  <text x="620" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">api · Python / FastAPI  (모듈러 모노리스)</text>
+
+  <!-- HUB -->
+  <rect x="404" y="196" width="432" height="38" rx="8" fill="#EAF7FF" stroke="#4FC3F7" stroke-width="1.6"/>
+  <text x="620" y="220" text-anchor="middle" font-size="13" fill="#1f2937"><tspan font-weight="700">HUB</tspan>  —  api/  · 얇은 HTTP 라우터</text>
+  <path d="M620,234 L620,250" stroke="#5b6470" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- ORCHESTRATOR -->
+  <rect x="404" y="252" width="432" height="38" rx="8" fill="#FFE9C7" stroke="#D8A24A" stroke-width="1.6"/>
+  <text x="620" y="276" text-anchor="middle" font-size="13" fill="#1f2937"><tspan font-weight="700">ORCHESTRATOR</tspan>  —  orchestration/ · 루프·팬아웃·비용게이트</text>
+  <path d="M620,290 L620,306" stroke="#5b6470" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- SPOKES -->
+  <rect x="404" y="308" width="432" height="66" rx="8" fill="#E7F6FF" stroke="#4FC3F7" stroke-width="1.6"/>
+  <text x="620" y="330" text-anchor="middle" font-size="13" fill="#1f2937"><tspan font-weight="700">SPOKES</tspan>  —  domains/ (에이전트 = 하네스 1:1)</text>
+  <text x="620" y="352" text-anchor="middle" font-size="11.5" fill="#4b5563">personas · simulation · analytics · grounding · content · campaign</text>
+
+  <!-- KERNEL / CONTRACT -->
+  <rect x="404" y="388" width="210" height="80" rx="8" fill="#EFEFEF" stroke="#9aa0a6" stroke-width="1.4"/>
+  <text x="509" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">KERNEL — core/</text>
+  <text x="509" y="432" text-anchor="middle" font-size="11.5" fill="#4b5563">agent · registry · llm</text>
+  <text x="509" y="450" text-anchor="middle" font-size="11.5" fill="#4b5563">cost · structured</text>
+
+  <rect x="626" y="388" width="210" height="80" rx="8" fill="#EFEFEF" stroke="#9aa0a6" stroke-width="1.4"/>
+  <text x="731" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">CONTRACT</text>
+  <text x="731" y="432" text-anchor="middle" font-size="11.5" fill="#4b5563">schemas ↔ contracts</text>
+  <text x="731" y="450" text-anchor="middle" font-size="11.5" fill="#4b5563">Pydantic SSOT → JSON/TS</text>
+
+  <!-- arrows to DB -->
+  <path d="M200,256 L330,548" stroke="#5b6470" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M620,482 L600,548" stroke="#5b6470" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- PostgreSQL -->
+  <rect x="140" y="552" width="640" height="120" rx="12" fill="#ffffff" stroke="#1E88E5" stroke-width="2.5"/>
+  <text x="460" y="578" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">PostgreSQL · 단일 인스턴스  (스키마 격리 + 서비스별 최소권한)</text>
+
+  <rect x="168" y="592" width="290" height="66" rx="8" fill="#FBF0D6" stroke="#E0A24A" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="313" y="616" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2937">auth_schema  (Java 소유)</text>
+  <text x="313" y="636" text-anchor="middle" font-size="11.5" fill="#4b5563">users · credentials · user_roles</text>
+
+  <rect x="462" y="592" width="290" height="66" rx="8" fill="#EAF7FF" stroke="#1E88E5" stroke-width="1.6"/>
+  <text x="607" y="612" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2937">app_schema  (Python · Alembic)</text>
+  <text x="607" y="631" text-anchor="middle" font-size="11" fill="#4b5563">personas · ads · simulation_results</text>
+  <text x="607" y="648" text-anchor="middle" font-size="11" fill="#4b5563">agent_logs (append-only)</text>
+</svg>

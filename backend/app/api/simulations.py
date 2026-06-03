@@ -3,7 +3,8 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.services.stub_simulation import create_stub_simulation, get_simulation
+from app.domains.simulation import get_simulation
+from app.orchestration import run_simulation
 
 router = APIRouter(prefix="/api/simulations", tags=["simulations"])
 
@@ -16,7 +17,7 @@ class CreateSimulationBody(BaseModel):
 @router.post("")
 def create_simulation(body: CreateSimulationBody) -> dict:
     """Walking Skeleton: 스텁 반응 3건 생성 후 즉시 completed."""
-    simulation_id = create_stub_simulation(body.ad_id)
+    simulation_id = run_simulation(body.ad_id)
     return {
         "simulation_id": simulation_id,
         "status": "completed",

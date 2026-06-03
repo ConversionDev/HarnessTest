@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     )
 
     # 데이터 레이어 — docs/adr/0001 (phase-gating)
-    database_url: str = "postgresql://postgres:postgres@localhost:5432/adsim"
+    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/adsim"
     redis_url: str = "redis://localhost:6379/0"
 
     # 객체 스토리지 (R2) — Phase 4
