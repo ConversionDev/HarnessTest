@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  contracts-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install Python deps
+        run: uv sync --group dev
+
+      - name: Install Node deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Export contracts (SSOT drift check)
+        run: |
+          uv run python backend/scripts/export_contracts.py
+          git diff --exit-code contracts/
+
+      - name: Generate TS types (drift check)
+        run: |
+          pnpm gen:types
+          git diff --exit-code frontend/app/lib/contracts/
+
+      - name: Ruff (backend)
+        run: uv run ruff check backend/
+
+      - name: ESLint (frontend)
+        run: pnpm --filter frontend lint
+
+      - name: Build frontend
+        run: pnpm --filter frontend build
+
+      - name: Bake-off scorer smoke (fixtures example)
+        run: |
+          uv run python backend/scripts/score_bakeoff.py \
+            --smoke contracts/reaction.example.json

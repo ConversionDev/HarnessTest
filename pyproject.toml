@@ -12,6 +12,16 @@ dependencies = [
 ]
 
 # 애플리케이션 프로젝트 — 자체를 빌드/설치하지 않고 의존성만 .venv에 설치.
-# 백엔드(FastAPI)와 추후 OASIS/CAMEL이 이 단일 환경(Python 3.12)을 공유한다.
+# 백엔드(FastAPI) 단일 Python 3.12 환경.
+[dependency-groups]
+dev = ["ruff>=0.9"]
+
 [tool.uv]
 package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

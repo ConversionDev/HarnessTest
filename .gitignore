@@ -1,14 +1,47 @@
+# ════════════════════════════════════════════════
+#  Click Me — 통합 .gitignore (모노레포 루트 단일)
+#  패턴을 앵커(/) 없이 두어 하위 폴더(frontend/ 등)에도 적용되게 한다.
+# ════════════════════════════════════════════════
+
 # ── Python (uv) ───────────────────────────────
 .venv/
 __pycache__/
 *.pyc
 .ruff_cache/
 .pytest_cache/
+.mypy_cache/
+*.egg-info/
 
-# ── Node ──────────────────────────────────────
+# ── Node / Next.js ────────────────────────────
 node_modules/
+.pnp
+.pnp.*
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# ── 환경 변수 (모든 디렉터리의 .env) ───────────
+# ── 환경 변수 (모든 디렉터리 / .example 만 커밋) ──
 .env
+.env.*
+!.env.example
+
+# ── 배포 ──────────────────────────────────────
+.vercel
+
+# ── Claude Code 에이전트 세션 로그 (코드 SSOT 아님) ──
+.agent-runs/
+.agent-runs_prev/
+
+# ── OS / 기타 ─────────────────────────────────
+.DS_Store
+Thumbs.db
+*.pem
 
 # uv.lock, pnpm-lock.yaml 은 커밋한다.
