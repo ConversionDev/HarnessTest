@@ -1,0 +1,29 @@
+{
+  "persona_id": "P_0001",
+  "demographics": {
+    "age": 34,
+    "gender": "female",
+    "region": "서울 마포",
+    "occupation": "마케팅 매니저",
+    "income_level": "medium"
+  },
+  "psychographics": {
+    "purchase_motivation": "가성비",
+    "price_sensitivity": "high",
+    "ad_avoidance": 0.6,
+    "information_style": "후기 중심 탐색"
+  },
+  "narrative": {
+    "anchor_type": "negative",
+    "recent_experience": "지난달 비슷한 광고를 보고 샀다가 품질에 실망한 경험이 있음",
+    "current_pain_point": "육아와 직장 병행으로 시간이 부족해 빠른 결정을 원함",
+    "ad_repellent_words": ["혁신적", "세계 최초", "완벽한"]
+  },
+  "behavior_constraints": [
+    "가격이 명시되지 않으면 클릭하지 않는다",
+    "과장 표현이 보이면 즉시 스크롤한다",
+    "실제 후기 언급이 있으면 멈춰서 본다"
+  ],
+  "weight": 1.0,
+  "is_representative": true
+}

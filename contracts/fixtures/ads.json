@@ -1,0 +1,20 @@
+{
+  "A": {
+    "ad_id": "AD_A",
+    "headline": "여름을 이기는 쿨링 셔츠",
+    "cta": "지금 구매하기",
+    "usp": ["흡습속건", "자외선 차단 UPF50+", "구김 방지"],
+    "emotional_tone": "시원함·쾌적",
+    "price_info": "39,000원 (무료 반품)",
+    "target_demographic": "25-40 직장인"
+  },
+  "B": {
+    "ad_id": "AD_B",
+    "headline": "세계 최초의 혁신적이고 완벽한 셔츠",
+    "cta": "클릭",
+    "usp": ["혁신 기술"],
+    "emotional_tone": "과장된 자신감",
+    "price_info": null,
+    "target_demographic": null
+  }
+}

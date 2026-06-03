@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "description": "표준화된 광고 분석 결과.",
+  "properties": {
+    "ad_id": {
+      "description": "광고 ID",
+      "title": "Ad Id",
+      "type": "string"
+    },
+    "headline": {
+      "description": "메인 문구",
+      "title": "Headline",
+      "type": "string"
+    },
+    "cta": {
+      "description": "행동 유도 문구",
+      "title": "Cta",
+      "type": "string"
+    },
+    "usp": {
+      "description": "핵심 소구점",
+      "items": {
+        "type": "string"
+      },
+      "title": "Usp",
+      "type": "array"
+    },
+    "emotional_tone": {
+      "description": "비주얼/감정 톤",
+      "title": "Emotional Tone",
+      "type": "string"
+    },
+    "price_info": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "가격 정보 (없으면 null)",
+      "title": "Price Info"
+    },
+    "target_demographic": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "추정 타깃",
+      "title": "Target Demographic"
+    }
+  },
+  "required": [
+    "ad_id",
+    "headline",
+    "cta",
+    "usp",
+    "emotional_tone"
+  ],
+  "title": "AdAnalysis",
+  "type": "object"
+}

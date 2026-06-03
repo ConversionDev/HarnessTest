@@ -1,0 +1,15 @@
+{
+  "persona_id": "P_0001",
+  "scroll_behavior": "pause_3sec",
+  "first_emotion": "호기심",
+  "click_intention": 62,
+  "purchase_intention": 38,
+  "trust_score": 55,
+  "memorability": 70,
+  "rejection_feeling": 18,
+  "audience_fit": 66,
+  "first_impression_text": "여름에 시원해 보여서 눈길이 갔어요. 근데 가격이 안 보여서 살지는 좀 망설여지네요.",
+  "main_concern": "가격 정보가 없어서 실제 구매까지는 고민됨",
+  "action_taken": "screenshot",
+  "confidence": 0.722
+}

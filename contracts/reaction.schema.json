@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "description": "페르소나 1명이 광고 1개를 봤을 때의 단일 반응.\n\n정수 점수 필드는 0~100, confidence 는 0.0~1.0.\n계약 외 필드는 금지(extra='forbid' → JSON Schema additionalProperties=false).",
+  "properties": {
+    "persona_id": {
+      "description": "반응 주체 페르소나 ID",
+      "title": "Persona Id",
+      "type": "string"
+    },
+    "scroll_behavior": {
+      "description": "스크롤 중 행동",
+      "enum": [
+        "pass",
+        "pause_1sec",
+        "pause_3sec",
+        "stop_and_read"
+      ],
+      "title": "Scroll Behavior",
+      "type": "string"
+    },
+    "first_emotion": {
+      "description": "첫 감정 1단어",
+      "title": "First Emotion",
+      "type": "string"
+    },
+    "click_intention": {
+      "description": "클릭 의향 0~100",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Click Intention",
+      "type": "integer"
+    },
+    "purchase_intention": {
+      "description": "구매 의향 0~100",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Purchase Intention",
+      "type": "integer"
+    },
+    "trust_score": {
+      "description": "신뢰도 0~100",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Trust Score",
+      "type": "integer"
+    },
+    "memorability": {
+      "description": "기억 용이성 0~100",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Memorability",
+      "type": "integer"
+    },
+    "rejection_feeling": {
+      "description": "거부감 0~100",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Rejection Feeling",
+      "type": "integer"
+    },
+    "audience_fit": {
+      "description": "타깃 적합도 0~100",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Audience Fit",
+      "type": "integer"
+    },
+    "first_impression_text": {
+      "description": "1~2문장, 일상 언어",
+      "title": "First Impression Text",
+      "type": "string"
+    },
+    "main_concern": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "구매를 망설이게 하는 것 (없으면 null)",
+      "title": "Main Concern"
+    },
+    "action_taken": {
+      "description": "최종 취한 행동",
+      "enum": [
+        "ignore",
+        "screenshot",
+        "click",
+        "share"
+      ],
+      "title": "Action Taken",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "이 반응에 대한 페르소나 본인의 확신도",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "persona_id",
+    "scroll_behavior",
+    "first_emotion",
+    "click_intention",
+    "purchase_intention",
+    "trust_score",
+    "memorability",
+    "rejection_feeling",
+    "audience_fit",
+    "first_impression_text",
+    "action_taken",
+    "confidence"
+  ],
+  "title": "Reaction",
+  "type": "object"
+}

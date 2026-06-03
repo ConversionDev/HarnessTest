@@ -1,0 +1,185 @@
+{
+  "$defs": {
+    "Demographics": {
+      "additionalProperties": false,
+      "description": "인구통계 (계층 1).",
+      "properties": {
+        "age": {
+          "maximum": 120,
+          "minimum": 0,
+          "title": "Age",
+          "type": "integer"
+        },
+        "gender": {
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "title": "Gender",
+          "type": "string"
+        },
+        "region": {
+          "description": "거주 지역",
+          "title": "Region",
+          "type": "string"
+        },
+        "occupation": {
+          "description": "직업",
+          "title": "Occupation",
+          "type": "string"
+        },
+        "income_level": {
+          "description": "소득 수준",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Income Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "age",
+        "gender",
+        "region",
+        "occupation",
+        "income_level"
+      ],
+      "title": "Demographics",
+      "type": "object"
+    },
+    "Narrative": {
+      "additionalProperties": false,
+      "description": "서사적 컨텍스트 (계층 3) — 동질화 방지·응답 다양성.",
+      "properties": {
+        "anchor_type": {
+          "description": "서사 앵커 유형 (다양성 균형용)",
+          "enum": [
+            "positive",
+            "negative",
+            "neutral"
+          ],
+          "title": "Anchor Type",
+          "type": "string"
+        },
+        "recent_experience": {
+          "description": "최근 관련 경험",
+          "title": "Recent Experience",
+          "type": "string"
+        },
+        "current_pain_point": {
+          "description": "현재 고민/불편",
+          "title": "Current Pain Point",
+          "type": "string"
+        },
+        "ad_repellent_words": {
+          "description": "거부감 유발 표현",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ad Repellent Words",
+          "type": "array"
+        }
+      },
+      "required": [
+        "anchor_type",
+        "recent_experience",
+        "current_pain_point"
+      ],
+      "title": "Narrative",
+      "type": "object"
+    },
+    "Psychographics": {
+      "additionalProperties": false,
+      "description": "심리통계 (계층 2) — 행동 예측 핵심 변수.",
+      "properties": {
+        "purchase_motivation": {
+          "description": "주요 구매 동기",
+          "title": "Purchase Motivation",
+          "type": "string"
+        },
+        "price_sensitivity": {
+          "description": "가격 민감도",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Price Sensitivity",
+          "type": "string"
+        },
+        "ad_avoidance": {
+          "description": "광고 회피 성향 0~1",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Ad Avoidance",
+          "type": "number"
+        },
+        "information_style": {
+          "description": "정보 탐색 방식",
+          "title": "Information Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "purchase_motivation",
+        "price_sensitivity",
+        "ad_avoidance",
+        "information_style"
+      ],
+      "title": "Psychographics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "시뮬레이션 입력 페르소나.",
+  "properties": {
+    "persona_id": {
+      "description": "페르소나 ID",
+      "title": "Persona Id",
+      "type": "string"
+    },
+    "demographics": {
+      "$ref": "#/$defs/Demographics"
+    },
+    "psychographics": {
+      "$ref": "#/$defs/Psychographics"
+    },
+    "narrative": {
+      "$ref": "#/$defs/Narrative"
+    },
+    "behavior_constraints": {
+      "description": "구체적 행동 규칙 (성향 설명 금지, 행동으로 기술)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Behavior Constraints",
+      "type": "array"
+    },
+    "weight": {
+      "default": 1.0,
+      "description": "집계 가중치",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Weight",
+      "type": "number"
+    },
+    "is_representative": {
+      "default": false,
+      "description": "대표(스크리닝) 페르소나 여부",
+      "title": "Is Representative",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "persona_id",
+    "demographics",
+    "psychographics",
+    "narrative",
+    "behavior_constraints"
+  ],
+  "title": "Persona",
+  "type": "object"
+}

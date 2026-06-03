@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "MetricInterval": {
+      "additionalProperties": false,
+      "description": "점 추정 + 불확실성 구간 (점 값 금지, 범위로 제시).",
+      "properties": {
+        "point": {
+          "description": "점 추정값",
+          "title": "Point",
+          "type": "number"
+        },
+        "lower": {
+          "description": "신뢰구간 하한",
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "description": "신뢰구간 상한",
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "point",
+        "lower",
+        "upper"
+      ],
+      "title": "MetricInterval",
+      "type": "object"
+    },
+    "SegmentInsight": {
+      "additionalProperties": false,
+      "description": "집단별 반응 차이 + 정성 인사이트('왜').",
+      "properties": {
+        "segment": {
+          "description": "집단 (예: 20대 남성)",
+          "title": "Segment",
+          "type": "string"
+        },
+        "avg_score": {
+          "description": "해당 집단 평균 점수",
+          "title": "Avg Score",
+          "type": "number"
+        },
+        "key_reason": {
+          "description": "정성 인사이트 (왜)",
+          "title": "Key Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "segment",
+        "avg_score",
+        "key_reason"
+      ],
+      "title": "SegmentInsight",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "광고 1개에 대한 집단 반응 집계·예측.",
+  "properties": {
+    "ad_id": {
+      "description": "대상 광고 ID",
+      "title": "Ad Id",
+      "type": "string"
+    },
+    "n_personas": {
+      "description": "집계 대상 페르소나 수",
+      "minimum": 1,
+      "title": "N Personas",
+      "type": "integer"
+    },
+    "ctr_prediction": {
+      "$ref": "#/$defs/MetricInterval",
+      "description": "예측 클릭률 점수(0~100) + 신뢰구간"
+    },
+    "purchase_intent": {
+      "$ref": "#/$defs/MetricInterval",
+      "description": "구매 전환 점수 + 신뢰구간"
+    },
+    "audience_fit": {
+      "$ref": "#/$defs/MetricInterval",
+      "description": "타깃 적합도 + 신뢰구간"
+    },
+    "rejection_rate": {
+      "description": "거부감 비율 %",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Rejection Rate",
+      "type": "number"
+    },
+    "confidence_score": {
+      "description": "예측 신뢰도",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence Score",
+      "type": "number"
+    },
+    "std_deviation": {
+      "description": "응답 표준편차(동질화 지표)",
+      "minimum": 0,
+      "title": "Std Deviation",
+      "type": "number"
+    },
+    "segment_insights": {
+      "description": "집단별 인사이트",
+      "items": {
+        "$ref": "#/$defs/SegmentInsight"
+      },
+      "title": "Segment Insights",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ad_id",
+    "n_personas",
+    "ctr_prediction",
+    "purchase_intent",
+    "audience_fit",
+    "rejection_rate",
+    "confidence_score",
+    "std_deviation"
+  ],
+  "title": "SimulationResult",
+  "type": "object"
+}

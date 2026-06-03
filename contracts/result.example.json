@@ -1,0 +1,14 @@
+{
+  "ad_id": "AD_A",
+  "n_personas": 10,
+  "ctr_prediction": { "point": 57.0, "lower": 48.0, "upper": 66.0 },
+  "purchase_intent": { "point": 41.0, "lower": 33.0, "upper": 49.0 },
+  "audience_fit": { "point": 61.0, "lower": 52.0, "upper": 70.0 },
+  "rejection_rate": 18.0,
+  "confidence_score": 0.74,
+  "std_deviation": 19.2,
+  "segment_insights": [
+    { "segment": "20대", "avg_score": 64.0, "key_reason": "디자인이 트렌디하다고 느낌" },
+    { "segment": "40대", "avg_score": 48.0, "key_reason": "가격 대비 효용을 의심" }
+  ]
+}
