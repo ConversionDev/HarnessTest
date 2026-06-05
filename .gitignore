@@ -44,4 +44,7 @@ yarn-error.log*
 Thumbs.db
 *.pem
 
+# ── 개인 이미지 (커밋 제외) ───────────────────
+/이덕화.jpg
+
 # uv.lock, pnpm-lock.yaml 은 커밋한다.
